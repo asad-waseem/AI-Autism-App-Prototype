@@ -37,13 +37,19 @@ export default function AlertDetailPage() {
   const alertId = searchParams.get("id") || alertData.id;
   const data = alertData;
 
-  const severityColor = data.severity === "high" ? "rose" : data.severity === "medium" ? "amber" : "blue";
+  const isHigh = data.severity === "high";
+
+  const headerGrad = isHigh ? "from-rose-700 via-rose-600 to-rose-800" : "from-blue-700 via-blue-600 to-blue-800";
+  const severityBadgeBg = isHigh ? "bg-rose-500/30 border-rose-400/30" : "bg-blue-500/30 border-blue-400/30";
+  const severityBadgeText = isHigh ? "text-rose-200" : "text-blue-200";
+  const iconBoxBg = isHigh ? "bg-rose-500/30" : "bg-blue-500/30";
+  const iconColor = isHigh ? "text-rose-200" : "text-blue-200";
 
   return (
     <div className="w-full h-full flex flex-col bg-slate-50 overflow-hidden">
-      <div className={`bg-gradient-to-br from-${severityColor}-700 via-${severityColor}-600 to-${severityColor}-800 px-6 pt-12 pb-6 shrink-0 relative overflow-hidden`}>
-        <div className={`absolute top-[-60px] right-[-60px] w-48 h-48 bg-${severityColor}-400/20 rounded-full blur-3xl`}></div>
-        <div className={`absolute bottom-[-80px] left-[-40px] w-56 h-56 bg-${severityColor}-300/20 rounded-full blur-3xl`}></div>
+      <div className={`bg-gradient-to-br ${headerGrad} px-6 pt-12 pb-6 shrink-0 relative overflow-hidden`}>
+        <div className={`absolute top-[-60px] right-[-60px] w-48 h-48 ${isHigh ? "bg-rose-400/20" : "bg-blue-400/20"} rounded-full blur-3xl`}></div>
+        <div className={`absolute bottom-[-80px] left-[-40px] w-56 h-56 ${isHigh ? "bg-rose-300/20" : "bg-blue-300/20"} rounded-full blur-3xl`}></div>
 
         <div className="flex items-center gap-3 mb-4 relative z-10">
           <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl flex items-center justify-center text-white hover:bg-white/20 transition-colors">
@@ -58,8 +64,8 @@ export default function AlertDetailPage() {
         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 relative z-10 mt-2">
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className={`w-12 h-12 bg-${severityColor}-500/30 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/20`}>
-                <AlertTriangle className={`w-6 h-6 text-${severityColor}-200`} />
+              <div className={`w-12 h-12 ${iconBoxBg} rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/20`}>
+                <AlertTriangle className={`w-6 h-6 ${iconColor}`} />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-white">{data.type}</h2>
@@ -69,8 +75,8 @@ export default function AlertDetailPage() {
                 </div>
               </div>
             </div>
-            <div className={`px-3 py-1.5 bg-${severityColor}-500/30 border border-${severityColor}-400/30 rounded-full`}>
-              <span className={`text-[10px] font-bold text-${severityColor}-200 uppercase tracking-widest`}>{data.severity} Priority</span>
+            <div className={`px-3 py-1.5 ${severityBadgeBg} border rounded-full`}>
+              <span className={`text-[10px] font-bold ${severityBadgeText} uppercase tracking-widest`}>{data.severity} Priority</span>
             </div>
           </div>
 

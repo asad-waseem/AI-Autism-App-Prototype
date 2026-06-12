@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Camera, Activity, Heart, Thermometer, Wifi, Eye, Watch, BellRing, Radio, Zap, RefreshCw, AlertTriangle, Maximize2, ChevronRight } from "lucide-react";
 
-type SensorReading = { label: string; value: string; unit: string; icon: any; status: "normal" | "warning" | "alert"; color: string; bgColor: string };
+type SensorReading = { label: string; value: string; unit: string; icon: any; status: "normal" | "warning" | "alert"; color: string; bgColor: string; borderColor: string; iconBg: string };
 
 export default function LiveMonitorPage() {
   const navigate = useNavigate();
@@ -19,18 +19,36 @@ export default function LiveMonitorPage() {
     return () => clearInterval(interval);
   }, []);
 
+  const statusDot = (s: string) => {
+    if (s === "normal") return "bg-emerald-400";
+    if (s === "warning") return "bg-amber-400";
+    return "bg-rose-400";
+  };
+
+  const statusBar = (s: string) => {
+    if (s === "normal") return "bg-emerald-400";
+    if (s === "warning") return "bg-amber-400";
+    return "bg-rose-400";
+  };
+
   const sensors: SensorReading[] = [
-    { label: "Heart Rate", value: "72", unit: "bpm", icon: Heart, status: "normal", color: "text-rose-500", bgColor: "bg-rose-50" },
-    { label: "Motion", value: "0.8", unit: "m/s²", icon: Activity, status: "normal", color: "text-blue-500", bgColor: "bg-blue-50" },
-    { label: "Temp", value: "36.6", unit: "°C", icon: Thermometer, status: "normal", color: "text-amber-500", bgColor: "bg-amber-50" },
-    { label: "Signal", value: "-42", unit: "dBm", icon: Wifi, status: "normal", color: "text-emerald-500", bgColor: "bg-emerald-50" },
+    { label: "Heart Rate", value: "72", unit: "bpm", icon: Heart, status: "normal", color: "text-rose-500", bgColor: "#fff1f2", borderColor: "border-rose-100", iconBg: "#ffe4e6" },
+    { label: "Motion", value: "0.8", unit: "m/s²", icon: Activity, status: "normal", color: "text-blue-500", bgColor: "#eff6ff", borderColor: "border-blue-100", iconBg: "#dbeafe" },
+    { label: "Temp", value: "36.6", unit: "°C", icon: Thermometer, status: "normal", color: "text-amber-500", bgColor: "#fffbeb", borderColor: "border-amber-100", iconBg: "#fef3c7" },
+    { label: "Signal", value: "-42", unit: "dBm", icon: Wifi, status: "normal", color: "text-emerald-500", bgColor: "#ecfdf5", borderColor: "border-emerald-100", iconBg: "#d1fae5" },
   ];
 
   const alerts = [
-    { id: 1, label: "Sudden Movement", time: "Just now", severity: "warning", desc: "MPU6050 detected rapid motion spike" },
-    { id: 2, label: "Heart Rate Spike", time: "2 min ago", severity: "alert", desc: "Heart rate increased to 98 bpm" },
-    { id: 3, label: "Camera: Face Detected", time: "5 min ago", severity: "info", desc: "Child detected in designated zone" },
+    { id: 1, label: "Sudden Movement", time: "Just now", severity: "warning" as const, desc: "MPU6050 detected rapid motion spike" },
+    { id: 2, label: "Heart Rate Spike", time: "2 min ago", severity: "alert" as const, desc: "Heart rate increased to 98 bpm" },
+    { id: 3, label: "Camera: Face Detected", time: "5 min ago", severity: "info" as const, desc: "Child detected in designated zone" },
   ];
+
+  const alertColors = (severity: string) => {
+    if (severity === "alert") return { bg: "bg-rose-500/10", border: "border-rose-500/20", iconBg: "bg-rose-500/20", iconColor: "text-rose-400" };
+    if (severity === "warning") return { bg: "bg-amber-500/10", border: "border-amber-500/20", iconBg: "bg-amber-500/20", iconColor: "text-amber-400" };
+    return { bg: "bg-blue-500/10", border: "border-blue-500/20", iconBg: "bg-blue-500/20", iconColor: "text-blue-400" };
+  };
 
   return (
     <div className="w-full h-full flex flex-col bg-slate-900 overflow-hidden">
@@ -107,12 +125,12 @@ export default function LiveMonitorPage() {
 
           <div className="grid grid-cols-2 gap-3">
             {sensors.map((sensor, i) => (
-              <div key={i} className={`${sensor.bgColor} rounded-2xl p-4 border border-slate-700/50 relative overflow-hidden group cursor-pointer hover:shadow-lg transition-all`} style={{ backgroundColor: sensor.bgColor === "bg-rose-50" ? "#fff1f2" : sensor.bgColor === "bg-blue-50" ? "#eff6ff" : sensor.bgColor === "bg-amber-50" ? "#fffbeb" : "#ecfdf5" }}>
+              <div key={i} className="rounded-2xl p-4 border relative overflow-hidden group cursor-pointer hover:shadow-lg transition-all" style={{ backgroundColor: sensor.bgColor, borderColor: sensor.borderColor }}>
                 <div className="flex items-center justify-between mb-3">
-                  <div className={`w-9 h-9 rounded-xl ${sensor.bgColor} border flex items-center justify-center`} style={{ backgroundColor: sensor.bgColor === "bg-rose-50" ? "#ffe4e6" : sensor.bgColor === "bg-blue-50" ? "#dbeafe" : sensor.bgColor === "bg-amber-50" ? "#fef3c7" : "#d1fae5" }}>
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center border" style={{ backgroundColor: sensor.iconBg, borderColor: sensor.borderColor }}>
                     <sensor.icon className={`w-4 h-4 ${sensor.color}`} />
                   </div>
-                  <div className={`w-2 h-2 rounded-full ${sensor.status === "normal" ? "bg-emerald-400" : sensor.status === "warning" ? "bg-amber-400" : "bg-rose-400"} animate-pulse`}></div>
+                  <div className={`w-2 h-2 rounded-full ${statusDot(sensor.status)} animate-pulse`}></div>
                 </div>
                 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">{sensor.label}</p>
                 <div className="flex items-baseline gap-1">
@@ -120,7 +138,7 @@ export default function LiveMonitorPage() {
                   <span className="text-[11px] font-semibold text-slate-400">{sensor.unit}</span>
                 </div>
                 <div className="mt-2 h-1 bg-slate-200/50 rounded-full overflow-hidden">
-                  <div className={`h-full rounded-full ${sensor.status === "normal" ? "bg-emerald-400" : sensor.status === "warning" ? "bg-amber-400" : "bg-rose-400"} transition-all duration-1000`} style={{ width: `${Math.min(parseInt(sensor.value) || 50, 100)}%` }}></div>
+                  <div className={`h-full rounded-full ${statusBar(sensor.status)} transition-all duration-1000`} style={{ width: `${Math.min(parseInt(sensor.value) || 50, 100)}%` }}></div>
                 </div>
               </div>
             ))}
@@ -139,29 +157,24 @@ export default function LiveMonitorPage() {
               </button>
             </div>
             <div className="flex flex-col gap-2">
-              {alerts.map((alert) => (
-                <div key={alert.id} className={`rounded-2xl p-3.5 border flex items-start gap-3 cursor-pointer hover:brightness-110 transition-all ${
-                  alert.severity === "alert" ? "bg-rose-500/10 border-rose-500/20" :
-                  alert.severity === "warning" ? "bg-amber-500/10 border-amber-500/20" :
-                  "bg-blue-500/10 border-blue-500/20"
-                }`}>
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                    alert.severity === "alert" ? "bg-rose-500/20 text-rose-400" :
-                    alert.severity === "warning" ? "bg-amber-500/20 text-amber-400" :
-                    "bg-blue-500/20 text-blue-400"
-                  }`}>
-                    <AlertTriangle className="w-4 h-4" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white truncate">{alert.label}</h4>
-                      <span className="text-[10px] text-slate-500 font-mono shrink-0 font-medium">{alert.time}</span>
+              {alerts.map((alert) => {
+                const ac = alertColors(alert.severity);
+                return (
+                  <div key={alert.id} className={`rounded-2xl p-3.5 border flex items-start gap-3 cursor-pointer hover:brightness-110 transition-all ${ac.bg} ${ac.border}`}>
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${ac.iconBg} ${ac.iconColor}`}>
+                      <AlertTriangle className="w-4 h-4" />
                     </div>
-                    <p className="text-xs text-slate-400 font-medium mt-0.5">{alert.desc}</p>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-sm font-bold text-white truncate">{alert.label}</h4>
+                        <span className="text-[10px] text-slate-500 font-mono shrink-0 font-medium">{alert.time}</span>
+                      </div>
+                      <p className="text-xs text-slate-400 font-medium mt-0.5">{alert.desc}</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-600 shrink-0 mt-1" />
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-600 shrink-0 mt-1" />
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

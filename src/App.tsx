@@ -27,6 +27,8 @@ import AdultCrisisPage from "./pages/AdultCrisis";
 import NotificationsPage from "./pages/Notifications";
 import SettingsPage from "./pages/Settings";
 import SensorPairingPage from "./pages/SensorPairing";
+import ChildAccountsPage from "./pages/ChildAccounts";
+import ChildDashboardPage from "./pages/ChildDashboard";
 
 export default function App() {
   return (
@@ -59,6 +61,8 @@ export default function App() {
           <Route path="/adult-crisis" element={<AdultCrisisPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/settings/children" element={<ChildAccountsPage />} />
+          <Route path="/child-dashboard" element={<ChildDashboardPage />} />
           <Route path="/sensor-pairing" element={<SensorPairingPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, User, Bell, Shield, Eye, Moon, Globe, Database, Smartphone, LogOut, ChevronRight, Lock, CircleUser, Palette, Wifi, HelpCircle, Info, Download, Cloud, Camera, Mic, Volume2, Languages, Clock, Trash2 } from "lucide-react";
+import { ArrowLeft, User, Bell, Shield, Eye, Moon, Globe, Database, Smartphone, LogOut, ChevronRight, Lock, CircleUser, Palette, Wifi, HelpCircle, Info, Download, Cloud, Camera, Mic, Volume2, Languages, Clock, Trash2, Users } from "lucide-react";
 
 type SettingItem = {
   id: string;
@@ -26,6 +26,12 @@ export default function SettingsPage() {
       items: [
         { id: "profile", label: "Profile Information", description: "Name, email, phone", icon: CircleUser, color: "text-blue-600", bg: "bg-blue-50", type: "link" },
         { id: "password", label: "Password & Security", description: "Change password, 2FA", icon: Lock, color: "text-indigo-600", bg: "bg-indigo-50", type: "link" },
+      ],
+    },
+    {
+      title: "Children",
+      items: [
+        { id: "children", label: "Children Accounts", description: "Manage children (3 registered)", icon: Users, color: "text-purple-600", bg: "bg-purple-50", type: "link" },
       ],
     },
     {
@@ -105,31 +111,39 @@ export default function SettingsPage() {
           <div key={section.title}>
             <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">{section.title}</h2>
             <div className="flex flex-col gap-2">
-              {section.items.map((item) => (
-                <div key={item.id} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center ${item.color} shrink-0`}>
-                    <item.icon className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-slate-800">{item.label}</p>
-                    <p className="text-[10px] text-slate-500 font-medium">{item.description}</p>
-                  </div>
-                  {item.type === "toggle" && (
-                    <button onClick={() => toggleSetting(si, item.id)} className={`relative w-12 h-6 rounded-full transition-all ${item.value ? "bg-blue-600" : "bg-slate-200"}`}>
-                      <div className={`absolute w-5 h-5 bg-white rounded-full shadow-md top-0.5 transition-all ${item.value ? "left-6" : "left-0.5"}`}></div>
-                    </button>
-                  )}
-                  {item.type === "select" && (
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-                      <span>{item.value as string}</span>
-                      <ChevronRight className="w-3 h-3 rotate-90" />
+              {section.items.map((item) => {
+                const isLink = item.type === "link";
+                const isChildrenLink = item.id === "children";
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => { if (isLink && isChildrenLink) navigate("/settings/children"); }}
+                    className={`bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center gap-3 ${isLink ? "cursor-pointer hover:shadow-md hover:border-slate-200 transition-all" : ""}`}
+                  >
+                    <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center ${item.color} shrink-0`}>
+                      <item.icon className="w-5 h-5" />
                     </div>
-                  )}
-                  {item.type === "link" && (
-                    <ChevronRight className="w-4 h-4 text-slate-300" />
-                  )}
-                </div>
-              ))}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-bold text-slate-800">{item.label}</p>
+                      <p className="text-[10px] text-slate-500 font-medium">{item.description}</p>
+                    </div>
+                    {item.type === "toggle" && (
+                      <button onClick={(e) => { e.stopPropagation(); toggleSetting(si, item.id); }} className={`relative w-12 h-6 rounded-full transition-all ${item.value ? "bg-blue-600" : "bg-slate-200"}`}>
+                        <div className={`absolute w-5 h-5 bg-white rounded-full shadow-md top-0.5 transition-all ${item.value ? "left-6" : "left-0.5"}`}></div>
+                      </button>
+                    )}
+                    {item.type === "select" && (
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                        <span>{item.value as string}</span>
+                        <ChevronRight className="w-3 h-3 rotate-90" />
+                      </div>
+                    )}
+                    {item.type === "link" && (
+                      <ChevronRight className="w-4 h-4 text-slate-300" />
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         ))}
