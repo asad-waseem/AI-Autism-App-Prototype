@@ -29,6 +29,7 @@ import SettingsPage from "./pages/Settings";
 import SensorPairingPage from "./pages/SensorPairing";
 import ChildAccountsPage from "./pages/ChildAccounts";
 import ChildDashboardPage from "./pages/ChildDashboard";
+import DeviceSetupPage from "./pages/DeviceSetup";
 
 export default function App() {
   return (
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/settings/children" element={<ChildAccountsPage />} />
           <Route path="/child-dashboard" element={<ChildDashboardPage />} />
+          <Route path="/device-setup" element={<DeviceSetupPage />} />
           <Route path="/sensor-pairing" element={<SensorPairingPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Camera, Activity, Heart, Thermometer, Wifi, Eye, Watch, BellRing, Radio, Zap, RefreshCw, AlertTriangle, Maximize2, ChevronRight } from "lucide-react";
+import { ArrowLeft, Camera, Activity, Wifi, Eye, Watch, BellRing, Radio, AlertTriangle, Maximize2, ChevronRight } from "lucide-react";
+import { BottomNav } from "@/src/components/layout/BottomNav";
 
 type SensorReading = { label: string; value: string; unit: string; icon: any; status: "normal" | "warning" | "alert"; color: string; bgColor: string; borderColor: string; iconBg: string };
 
@@ -32,16 +33,13 @@ export default function LiveMonitorPage() {
   };
 
   const sensors: SensorReading[] = [
-    { label: "Heart Rate", value: "72", unit: "bpm", icon: Heart, status: "normal", color: "text-rose-500", bgColor: "#fff1f2", borderColor: "border-rose-100", iconBg: "#ffe4e6" },
     { label: "Motion", value: "0.8", unit: "m/s²", icon: Activity, status: "normal", color: "text-blue-500", bgColor: "#eff6ff", borderColor: "border-blue-100", iconBg: "#dbeafe" },
-    { label: "Temp", value: "36.6", unit: "°C", icon: Thermometer, status: "normal", color: "text-amber-500", bgColor: "#fffbeb", borderColor: "border-amber-100", iconBg: "#fef3c7" },
     { label: "Signal", value: "-42", unit: "dBm", icon: Wifi, status: "normal", color: "text-emerald-500", bgColor: "#ecfdf5", borderColor: "border-emerald-100", iconBg: "#d1fae5" },
   ];
 
   const alerts = [
     { id: 1, label: "Sudden Movement", time: "Just now", severity: "warning" as const, desc: "MPU6050 detected rapid motion spike" },
-    { id: 2, label: "Heart Rate Spike", time: "2 min ago", severity: "alert" as const, desc: "Heart rate increased to 98 bpm" },
-    { id: 3, label: "Camera: Face Detected", time: "5 min ago", severity: "info" as const, desc: "Child detected in designated zone" },
+    { id: 2, label: "Camera: Face Detected", time: "5 min ago", severity: "info" as const, desc: "Child detected in designated zone" },
   ];
 
   const alertColors = (severity: string) => {
@@ -75,7 +73,7 @@ export default function LiveMonitorPage() {
         <p className="text-sm text-slate-400 font-medium relative z-10">Real-time sensor & camera feed</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto hide-scrollbar bg-slate-900">
+      <div className="flex-1 overflow-y-auto hide-scrollbar bg-slate-900 pb-24">
         <div className="p-4 flex flex-col gap-4">
           <div className="relative bg-slate-800 rounded-3xl overflow-hidden border border-slate-700 shadow-2xl aspect-[16/9] group">
             <div className="absolute inset-0 flex items-center justify-center bg-slate-800">
@@ -214,6 +212,9 @@ export default function LiveMonitorPage() {
             </div>
           </div>
         </div>
+      </div>
+      <div className="relative z-20">
+        <BottomNav />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, User, Bell, Shield, Eye, Moon, Globe, Database, Smartphone, LogOut, ChevronRight, Lock, CircleUser, Palette, Wifi, HelpCircle, Info, Download, Cloud, Camera, Mic, Volume2, Languages, Clock, Trash2, Users } from "lucide-react";
+import { BottomNav } from "@/src/components/layout/BottomNav";
 
 type SettingItem = {
   id: string;
@@ -91,7 +92,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-slate-50 overflow-hidden">
+    <div className="w-full h-full flex flex-col bg-slate-50 overflow-hidden relative">
       <div className="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 px-6 pt-12 pb-6 shrink-0 relative overflow-hidden">
         <div className="absolute top-[-60px] right-[-60px] w-48 h-48 bg-white/20 rounded-full mix-blend-overlay blur-3xl"></div>
         <div className="absolute bottom-[-80px] left-[-40px] w-56 h-56 bg-blue-400/30 rounded-full mix-blend-overlay blur-3xl"></div>
@@ -106,7 +107,7 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-6 hide-scrollbar pb-12">
+      <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-6 hide-scrollbar pb-28">
         {settings.map((section, si) => (
           <div key={section.title}>
             <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">{section.title}</h2>
@@ -151,6 +152,9 @@ export default function SettingsPage() {
         <button className="w-full h-14 rounded-2xl border-2 border-rose-200 bg-rose-50 flex items-center justify-center gap-2 text-sm font-bold text-rose-600 hover:bg-rose-100 transition-all mt-4">
           <LogOut className="w-5 h-5" /> Sign Out
         </button>
+      </div>
+      <div className="absolute bottom-0 w-full z-20">
+        <BottomNav />
       </div>
     </div>
   );

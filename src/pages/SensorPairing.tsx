@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Watch, Camera, Bluetooth, Wifi, Smartphone, Radio, Plus, RefreshCw, Settings, Trash2, CheckCircle2, XCircle, Search, ChevronRight, Activity, BatteryFull, Signal, Zap } from "lucide-react";
+import { ArrowLeft, Watch, Camera, Bluetooth, Wifi, Radio, Plus, RefreshCw, Settings, Trash2, CheckCircle2, XCircle, Search, ChevronRight, BatteryFull, Signal } from "lucide-react";
 import { Button } from "@/src/components/ui/Button";
 
 type Device = {
   id: string;
   name: string;
-  type: "wristband" | "camera" | "sensor";
+  type: "wristband" | "camera";
   icon: any;
   status: "connected" | "pairing" | "offline" | "error";
   battery: number;
@@ -19,17 +19,12 @@ type Device = {
 
 const initialDevices: Device[] = [
   { id: "w1", name: "MPU6050 Wristband", type: "wristband", icon: Watch, status: "connected", battery: 82, signal: "Excellent", firmware: "v2.4.1", lastSeen: "Just now", color: "text-emerald-600", bg: "bg-emerald-50" },
-  { id: "w2", name: "Smart Band Pro", type: "wristband", icon: Watch, status: "offline", battery: 12, signal: "Poor", firmware: "v1.9.3", lastSeen: "2 days ago", color: "text-slate-500", bg: "bg-slate-50" },
-  { id: "c1", name: "Cloud Camera - Living Room", type: "camera", icon: Camera, status: "connected", battery: 100, signal: "Excellent", firmware: "v3.2.1", lastSeen: "Just now", color: "text-blue-600", bg: "bg-blue-50" },
-  { id: "c2", name: "Cloud Camera - Bedroom", type: "camera", icon: Camera, status: "pairing", battery: 100, signal: "Good", firmware: "v3.2.0", lastSeen: "Pairing...", color: "text-amber-600", bg: "bg-amber-50" },
-  { id: "s1", name: "Temperature Sensor", type: "sensor", icon: Activity, status: "connected", battery: 65, signal: "Good", firmware: "v1.2.0", lastSeen: "5 min ago", color: "text-teal-600", bg: "bg-teal-50" },
+  { id: "c1", name: "Cloud Camera", type: "camera", icon: Camera, status: "connected", battery: 100, signal: "Excellent", firmware: "v3.2.1", lastSeen: "Just now", color: "text-blue-600", bg: "bg-blue-50" },
 ];
 
 const availableDevices = [
-  { name: "NeuroBand Lite", type: "wristband", icon: Watch, color: "text-indigo-600", bg: "bg-indigo-50" },
-  { name: "AI Camera Hub", type: "camera", icon: Camera, color: "text-purple-600", bg: "bg-purple-50" },
-  { name: "Motion Sensor Puck", type: "sensor", icon: Activity, color: "text-cyan-600", bg: "bg-cyan-50" },
-  { name: "Smart Button", type: "sensor", icon: Zap, color: "text-rose-600", bg: "bg-rose-50" },
+  { name: "MPU6050 Wristband", type: "wristband", icon: Watch, color: "text-emerald-600", bg: "bg-emerald-50" },
+  { name: "Cloud Camera", type: "camera", icon: Camera, color: "text-blue-600", bg: "bg-blue-50" },
 ];
 
 export default function SensorPairingPage() {
@@ -180,7 +175,7 @@ export default function SensorPairingPage() {
               <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
               <span className="text-white/90 text-sm font-medium">Enabled & Scanning</span>
             </div>
-            <p className="text-blue-200 text-xs font-medium">4 devices in range</p>
+            <p className="text-blue-200 text-xs font-medium">2 devices in range</p>
           </div>
         </div>
       </div>

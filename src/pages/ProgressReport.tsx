@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, TrendingUp, Brain, MessageCircle, Moon, Activity, Award, ChevronDown, Calendar, BarChart3, Download, Share2, Target, CheckCircle2, Star, Zap, ChevronRight, Lightbulb, Sparkles } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, BarChart, Bar, Tooltip } from "recharts";
 import { Button } from "@/src/components/ui/Button";
+import { BottomNav } from "@/src/components/layout/BottomNav";
 
 const weeklyData = [
   { name: "Mon", focus: 25, speech: 45, activity: 25, sleep: 60 },
@@ -90,7 +91,7 @@ export default function ProgressReportPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5 hide-scrollbar pb-8">
+      <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5 hide-scrollbar pb-28">
         {showInsight && (
           <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl p-5 border border-blue-100 relative overflow-hidden">
             <div className="absolute right-0 top-0 bottom-0 w-32 bg-blue-100/50 blur-3xl rounded-full"></div>
@@ -251,6 +252,7 @@ export default function ProgressReportPage() {
           </Button>
         </div>
       </div>
+      <BottomNav />
     </div>
   );
 }

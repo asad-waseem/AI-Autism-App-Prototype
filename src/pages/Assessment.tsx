@@ -38,7 +38,7 @@ export default function AssessmentPage() {
     if (step < totalSteps) setStep(step + 1);
     else {
       if (isAdult) navigate("/adult-dashboard");
-      else navigate("/dashboard");
+      else navigate("/device-setup");
     }
   };
 
