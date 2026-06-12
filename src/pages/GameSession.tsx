@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Clock, Star, Heart, Zap, Target, CheckCircle2, XCircle, RefreshCw, Pause, Play, Trophy, Home, RotateCcw, TrendingUp } from "lucide-react";
+import { Clock, Star, Heart, Zap, Target, CheckCircle2, XCircle, RefreshCw, Pause, Play, Trophy, Home, RotateCcw, TrendingUp } from "lucide-react";
 import { Button } from "@/src/components/ui/Button";
 
 const gameData: Record<string, { title: string; color: string; gradient: string; emoji: string }> = {
@@ -14,16 +14,88 @@ const gameData: Record<string, { title: string; color: string; gradient: string;
   "shape-sorter": { title: "Shape Sorter", color: "text-cyan-600", gradient: "from-cyan-500 to-blue-400", emoji: "🔷" },
 };
 
-const sampleQuestions = [
-  { id: 1, prompt: "Which shape comes next in the pattern?", options: ["Circle", "Square", "Triangle", "Star"], correct: 1, emoji: "🔵🟦🔵___" },
-  { id: 2, prompt: "Find the matching pair:", options: ["A-A", "B-C", "D-D", "E-F"], correct: 0, emoji: "🔄" },
-  { id: 3, prompt: "What color is the sky on a clear day?", options: ["Red", "Blue", "Green", "Yellow"], correct: 1, emoji: "☀️" },
-  { id: 4, prompt: "Count the objects: ★ ★ ★ ★ ★", options: ["3", "4", "5", "6"], correct: 2, emoji: "⭐" },
-  { id: 5, prompt: "Which word starts with the letter 'A'?", options: ["Ball", "Apple", "Cat", "Dog"], correct: 1, emoji: "🔤" },
-  { id: 6, prompt: "Complete the pattern: 2, 4, 6, __", options: ["7", "8", "9", "10"], correct: 1, emoji: "🔢" },
-  { id: 7, prompt: "Which animal says 'Moo'?", options: ["Dog", "Cat", "Cow", "Sheep"], correct: 2, emoji: "🐄" },
-  { id: 8, prompt: "What shape has 4 equal sides?", options: ["Circle", "Triangle", "Rectangle", "Square"], correct: 3, emoji: "⬛" },
-];
+const questionsByGame: Record<string, { prompt: string; options: string[]; correct: number; emoji: string }[]> = {
+  "focus-flow": [
+    { prompt: "Look at this number carefully: 7 3 9. What was the second number?", options: ["7", "3", "9", "None"], correct: 1, emoji: "👀" },
+    { prompt: "How many triangles are in a standard 4-point star?", options: ["4", "6", "8", "12"], correct: 2, emoji: "⭐" },
+    { prompt: "Find the odd one out: Apple, Banana, Carrot, Grape", options: ["Apple", "Banana", "Carrot", "Grape"], correct: 2, emoji: "🍎" },
+    { prompt: "Count backward from 10 to 7. What comes after 9?", options: ["6", "7", "8", "10"], correct: 2, emoji: "🔢" },
+    { prompt: "Spot the difference: Which color is NOT in a rainbow?", options: ["Red", "Blue", "Black", "Green"], correct: 2, emoji: "🌈" },
+    { prompt: "Remember: 🐶🐱🐰. Which animal was second?", options: ["Dog", "Cat", "Rabbit", "Fish"], correct: 1, emoji: "🧠" },
+    { prompt: "Which direction does the sun rise?", options: ["East", "West", "North", "South"], correct: 0, emoji: "🌅" },
+    { prompt: "How many legs does a dog have?", options: ["2", "4", "6", "8"], correct: 1, emoji: "🐕" },
+  ],
+  "speech-match": [
+    { prompt: "Which word rhymes with 'cat'?", options: ["Dog", "Bat", "Fish", "Bird"], correct: 1, emoji: "🐱" },
+    { prompt: "Say the sound: 'Buh'. Which letter makes this sound?", options: ["P", "B", "D", "T"], correct: 1, emoji: "🔤" },
+    { prompt: "How many syllables in 'banana'?", options: ["1", "2", "3", "4"], correct: 2, emoji: "🍌" },
+    { prompt: "Which word starts with the 'sh' sound?", options: ["Cat", "Ship", "Dog", "Ball"], correct: 1, emoji: "🚢" },
+    { prompt: "Complete the sentence: 'The bird can ___'", options: ["Run", "Fly", "Swim", "Dig"], correct: 1, emoji: "🐦" },
+    { prompt: "Which word has the 'th' sound?", options: ["Apple", "Think", "Candy", "House"], correct: 1, emoji: "💭" },
+    { prompt: "What is the opposite of 'hot'?", options: ["Warm", "Cold", "Cool", "Mild"], correct: 1, emoji: "❄️" },
+    { prompt: "Which sentence is correct?", options: ["Me hungry", "I am hungry", "Hungry me", "Am hungry I"], correct: 1, emoji: "🍽️" },
+  ],
+  "memory-cards": [
+    { prompt: "Remember: 🟥🟦🟩. What was the second color?", options: ["Red", "Blue", "Green", "Yellow"], correct: 1, emoji: "🟦" },
+    { prompt: "Memorize: 3-8-1. What number comes after 3?", options: ["3", "8", "1", "5"], correct: 1, emoji: "🔢" },
+    { prompt: "Look: 🍎🍌🍇🍊. Which fruit was third?", options: ["Apple", "Banana", "Grape", "Orange"], correct: 2, emoji: "🍇" },
+    { prompt: "Pattern: Circle, Square, Triangle. What comes next?", options: ["Circle", "Square", "Triangle", "Star"], correct: 0, emoji: "🔄" },
+    { prompt: "Remember these words: Sun, Moon, Star. Which was first?", options: ["Sun", "Moon", "Star", "Sky"], correct: 0, emoji: "☀️" },
+    { prompt: "Sequence: A-B-C. What letter follows B?", options: ["A", "B", "C", "D"], correct: 2, emoji: "🔤" },
+    { prompt: "Memorize: 🐶🐱🐰🐹. Which animal was last?", options: ["Dog", "Cat", "Rabbit", "Hamster"], correct: 3, emoji: "🐹" },
+    { prompt: "Number chain: 2-4-6-?. What number completes it?", options: ["8", "7", "10", "5"], correct: 0, emoji: "🔗" },
+  ],
+  "eye-track": [
+    { prompt: "Which shape is larger? 🟦 or 🟢", options: ["🟦 Blue", "🟢 Green", "Same size", "Neither"], correct: 1, emoji: "👁️" },
+    { prompt: "Count the stars: ★ ★ ★ ☆ ☆", options: ["2", "3", "4", "5"], correct: 1, emoji: "⭐" },
+    { prompt: "Which arrow points RIGHT? → ↑ ← ↓", options: ["↑", "→", "←", "↓"], correct: 1, emoji: "➡️" },
+    { prompt: "Find the circle: ◼️ ◻️ ⭕ ◇", options: ["◼️", "◻️", "⭕", "◇"], correct: 2, emoji: "⭕" },
+    { prompt: "Which line is longest? ___, ____, __, _____", options: ["___", "____", "__", "_____"], correct: 3, emoji: "📏" },
+    { prompt: "How many fingers am I holding up? ✋", options: ["3", "4", "5", "6"], correct: 2, emoji: "✋" },
+    { prompt: "Look left → right. Which direction did your eyes move?", options: ["Up", "Down", "Left to Right", "Right to Left"], correct: 2, emoji: "👀" },
+    { prompt: "Which object is furthest away?", options: ["Tree", "House", "Mountain", "Car"], correct: 2, emoji: "🏔️" },
+  ],
+  "puzzle-time": [
+    { prompt: "What comes next? 🌞🌙🌞🌙___", options: ["🌞", "🌙", "⭐", "☁️"], correct: 1, emoji: "🧩" },
+    { prompt: "If you have 3 apples and eat 1, how many left?", options: ["1", "2", "3", "4"], correct: 1, emoji: "🍎" },
+    { prompt: "Which piece fits the puzzle? Circle needs ___", options: ["Square", "Circle", "Triangle", "Star"], correct: 1, emoji: "⭕" },
+    { prompt: "Complete: Bird flies 🐦, Fish ___ 🐟", options: ["Flies", "Swims", "Walks", "Jumps"], correct: 1, emoji: "🐟" },
+    { prompt: "Sort by size: Small, Medium, ___", options: ["Tiny", "Large", "Huge", "Giant"], correct: 1, emoji: "📐" },
+    { prompt: "Which one doesn't belong? 🐱🐶🐟🐰", options: ["Cat", "Dog", "Fish", "Rabbit"], correct: 2, emoji: "🤔" },
+    { prompt: "If today is Monday, what day follows?", options: ["Sunday", "Tuesday", "Wednesday", "Friday"], correct: 1, emoji: "📅" },
+    { prompt: "Match the pair: Sock with ___", options: ["Hat", "Shoe", "Glove", "Scarf"], correct: 1, emoji: "🧦" },
+  ],
+  "color-splash": [
+    { prompt: "What color is grass?", options: ["Blue", "Green", "Red", "Yellow"], correct: 1, emoji: "🌿" },
+    { prompt: "Mix red and yellow. What color do you get?", options: ["Green", "Purple", "Orange", "Blue"], correct: 2, emoji: "🎨" },
+    { prompt: "Which is a primary color?", options: ["Green", "Orange", "Red", "Purple"], correct: 2, emoji: "🔴" },
+    { prompt: "What color is the sky at night?", options: ["Blue", "White", "Black", "Yellow"], correct: 2, emoji: "🌙" },
+    { prompt: "Find the warm color: Blue, Green, Red, Purple", options: ["Blue", "Green", "Red", "Purple"], correct: 2, emoji: "🔥" },
+    { prompt: "What color are bananas when ripe?", options: ["Green", "Red", "Yellow", "Blue"], correct: 2, emoji: "🍌" },
+    { prompt: "Mix blue and red. What color?", options: ["Green", "Orange", "Purple", "Pink"], correct: 2, emoji: "🟣" },
+    { prompt: "Which color is calming?", options: ["Red", "Orange", "Blue", "Yellow"], correct: 2, emoji: "💙" },
+  ],
+  "rhythm-beat": [
+    { prompt: "Clap once. How many claps did you do?", options: ["1", "2", "3", "4"], correct: 0, emoji: "👏" },
+    { prompt: "Pattern: Tap, Tap, Clap. What comes after Tap?", options: ["Tap", "Clap", "Stomp", "Snap"], correct: 0, emoji: "🥁" },
+    { prompt: "How many beats in a 4-count rhythm?", options: ["2", "3", "4", "5"], correct: 2, emoji: "🎵" },
+    { prompt: "Which instrument makes a high sound?", options: ["Drum", "Whistle", "Tuba", "Guitar"], correct: 1, emoji: "🎺" },
+    { prompt: "Loud vs Soft. Which is louder?", options: ["Whisper", "Shout", "Mumble", "Hum"], correct: 1, emoji: "🔊" },
+    { prompt: "Count the beats: 1-2-3-4. What number follows 3?", options: ["2", "4", "5", "1"], correct: 1, emoji: "🔢" },
+    { prompt: "Which animal makes a 'meow' sound?", options: ["Dog", "Cow", "Cat", "Sheep"], correct: 2, emoji: "🐱" },
+    { prompt: "Rest means silence. How long is a whole rest?", options: ["1 beat", "2 beats", "3 beats", "4 beats"], correct: 3, emoji: "🤫" },
+  ],
+  "shape-sorter": [
+    { prompt: "Which shape has 3 sides?", options: ["Circle", "Square", "Triangle", "Star"], correct: 2, emoji: "🔺" },
+    { prompt: "Sort: Which shape can roll?", options: ["Square", "Triangle", "Circle", "Rectangle"], correct: 2, emoji: "🔵" },
+    { prompt: "How many corners does a square have?", options: ["2", "3", "4", "5"], correct: 2, emoji: "🟦" },
+    { prompt: "Which shape is flat?", options: ["Sphere", "Cube", "Square", "Pyramid"], correct: 2, emoji: "⬛" },
+    { prompt: "Match: Stop sign shape is an ___", options: ["Circle", "Octagon", "Triangle", "Square"], correct: 1, emoji: "🛑" },
+    { prompt: "Which shape has no corners?", options: ["Triangle", "Square", "Circle", "Rectangle"], correct: 2, emoji: "⭕" },
+    { prompt: "A dice has how many faces?", options: ["4", "6", "8", "12"], correct: 1, emoji: "🎲" },
+    { prompt: "Which shape fits a square hole?", options: ["Circle", "Triangle", "Square", "Star"], correct: 2, emoji: "🔲" },
+  ],
+};
 
 export default function GameSessionPage() {
   const navigate = useNavigate();
@@ -41,8 +113,9 @@ export default function GameSessionPage() {
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [combo, setCombo] = useState(0);
 
-  const question = sampleQuestions[questionIndex % sampleQuestions.length];
-  const totalQuestions = 8;
+  const gameQuestions = questionsByGame[gameId] || questionsByGame["focus-flow"];
+  const question = gameQuestions[questionIndex % gameQuestions.length];
+  const totalQuestions = gameQuestions.length;
 
   const handleAnswer = (index: number) => {
     if (selectedAnswer !== null) return;
