@@ -299,7 +299,7 @@ export default function GameSessionPage() {
             ))}
           </div>
           <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 w-full max-w-sm mb-8">
-            <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
               <div>
                 <p className="text-2xl font-bold text-white">{score}</p>
                 <p className="text-[10px] text-blue-200 font-bold uppercase tracking-widest mt-1">Score</p>

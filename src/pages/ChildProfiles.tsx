@@ -86,8 +86,8 @@ export default function ChildProfilesPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 pb-6 hide-scrollbar">
-        <div className="flex gap-4 h-full">
+        <div className="flex-1 overflow-y-auto px-5 pb-6 hide-scrollbar">
+        <div className="flex flex-col sm:flex-row gap-4 h-full">
           <div className="flex-1 flex flex-col gap-3 min-w-0">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
@@ -162,7 +162,7 @@ export default function ChildProfilesPage() {
           </div>
 
           {showForm && (
-            <div className="w-[340px] shrink-0 flex flex-col gap-4">
+            <div className="w-full sm:w-[340px] shrink-0 flex flex-col gap-4">
               <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                 <div className="bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-4">
                   <div className="flex items-center justify-between">

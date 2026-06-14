@@ -58,7 +58,7 @@ export default function DashboardPage() {
   const li = levelInfo[level] || levelInfo["1"];
 
   const StatCircle = ({ label, score, trend, bgColor, iconText, icon: Icon }: any) => (
-    <div className="flex flex-col items-center flex-1 min-w-[70px]">
+    <div className="flex flex-col items-center flex-1 min-w-0">
        <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-3 ${bgColor}`}>
           <Icon className={`w-5 h-5 ${iconText}`} />
        </div>
@@ -181,7 +181,7 @@ export default function DashboardPage() {
                  </div>
              </div>
 
-            <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex justify-between items-start gap-2">
+            <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2">
                <StatCircle label="Focus Score" score={selectedChild.focus} trend={selectedChild.trendF} bgColor="bg-blue-50" iconText="text-blue-600" icon={Brain} />
                <StatCircle label="Speech Score" score={selectedChild.speech} trend={selectedChild.trendS} bgColor="bg-blue-50" iconText="text-blue-600" icon={MessageCircle} />
                <StatCircle label="Sleep Quality" score={78} trend="↑ 5%" bgColor="bg-slate-50" iconText="text-slate-600" icon={Moon} />
@@ -220,7 +220,7 @@ export default function DashboardPage() {
                </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-4">
                <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex-1">
                   <div className="flex items-center justify-between mb-4">
                    <h3 className="font-bold text-slate-800 text-sm">Today's Activities</h3>
