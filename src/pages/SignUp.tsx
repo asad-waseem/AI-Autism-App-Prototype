@@ -28,14 +28,14 @@ export default function SignUpPage() {
              </svg>
            </div>
            <div>
-             <h2 className="text-2xl font-bold tracking-tight text-slate-900 leading-none mb-1">NeuroTrack <sup className={`text-[10px] ${isAdult ? 'text-teal-600' : 'text-blue-600'} bg-slate-100 px-1.5 py-0.5 rounded-full ml-0.5`}>AI</sup></h2>
-             <p className="text-[10px] text-slate-400 font-bold tracking-widest uppercase">Smart Monitoring System</p>
+              <h2 className="text-lg font-bold tracking-tight text-slate-900 leading-none mb-1">AI Autism Monitoring & Therapy</h2>
+              <p className="text-[10px] text-slate-400 font-bold tracking-widest uppercase">Smart Monitoring System</p>
            </div>
          </div>
          
          <h1 className="text-[28px] font-bold tracking-tight text-slate-900 mb-2 relative z-10">Create Your Account</h1>
          <p className="text-slate-500 text-sm relative z-10 max-w-[250px] font-medium leading-relaxed">
-           Join NeuroTrack AI and start your journey towards better growth.
+            Join AI Autism Monitoring and start your journey towards better growth.
          </p>
          
          {/* Abstract Illustration side */}

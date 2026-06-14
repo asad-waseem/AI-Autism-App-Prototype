@@ -30,7 +30,7 @@ export default function LoginPage() {
 
         <h1 className="text-[28px] font-bold tracking-tight text-slate-900 mb-2 relative z-10">Log In</h1>
         <p className="text-slate-500 text-sm relative z-10 max-w-[280px] font-medium leading-relaxed">
-          Access your NeuroTrack AI dashboard and continue monitoring.
+           Access your AI Autism Monitoring dashboard and continue monitoring.
         </p>
       </div>
 

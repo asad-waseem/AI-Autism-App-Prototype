@@ -1,5 +1,5 @@
 {
-  "name": "NeuroTrack AI Autism",
+  "name": "AI Autism Monitoring and Therapy System",
   "description": "AI based Autism Behaviour Monitoring and Interactive Therapy System.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

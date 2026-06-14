@@ -73,7 +73,7 @@ export default function SettingsPage() {
       title: "Support",
       items: [
         { id: "help", label: "Help Center", description: "Guides and FAQs", icon: HelpCircle, color: "text-slate-600", bg: "bg-slate-50", type: "link" },
-        { id: "about", label: "About NeuroTrack", description: "Version 2.4.0 (Build 128)", icon: Info, color: "text-slate-600", bg: "bg-slate-50", type: "link" },
+        { id: "about", label: "About AI Autism Monitoring", description: "Version 2.4.0 (Build 128)", icon: Info, color: "text-slate-600", bg: "bg-slate-50", type: "link" },
       ],
     },
   ]);

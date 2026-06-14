@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Camera, Watch, Bluetooth, Wifi, CheckCircle2, XCircle, Loader2, Smartphone, Radio, RefreshCw, ChevronRight, Scan, Shield, Activity } from "lucide-react";
 import { Button } from "@/src/components/ui/Button";
 
@@ -7,6 +7,9 @@ type DeviceStatus = "pending" | "scanning" | "success" | "error";
 
 export default function DeviceSetupPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const level = searchParams.get("level") || "1";
+  const name = searchParams.get("name") || "";
   const [step, setStep] = useState(1);
   const [cameraStatus, setCameraStatus] = useState<DeviceStatus>("pending");
   const [wristbandStatus, setWristbandStatus] = useState<DeviceStatus>("pending");
@@ -25,7 +28,7 @@ export default function DeviceSetupPage() {
   }, [step, cameraStatus, wristbandStatus]);
 
   const handleFinish = () => {
-    navigate("/dashboard");
+    navigate(`/dashboard?level=${level}&name=${encodeURIComponent(name)}`);
   };
 
   const handleBack = () => {
@@ -238,7 +241,7 @@ export default function DeviceSetupPage() {
           Go to Dashboard <ArrowLeft className="w-5 h-5 rotate-180 ml-2" />
         </Button>
         <button
-          onClick={handleFinish}
+          onClick={() => navigate(`/dashboard?level=${level}&name=${encodeURIComponent(name)}`)}
           className="w-full mt-3 text-xs font-bold text-slate-400 hover:text-blue-600 transition-colors text-center"
         >
           Skip for now — I'll set up later

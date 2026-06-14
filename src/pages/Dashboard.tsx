@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Brain, MessageCircle, Moon, Activity, Gamepad2, Mic, CheckCircle2, UserPlus, Users, Camera, Watch, FileText, ChevronRight, Bell, MoreHorizontal, BellRing, Eye, Settings, ArrowLeft, ArrowLeftRight, X } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts";
 import { BottomNav } from "@/src/components/layout/BottomNav";
@@ -40,12 +40,22 @@ const mockChildren = [
   { id: 3, name: "Omar Khaled", age: 10, grade: "Grade 5", avatar: "OK", color: "bg-amber-500", focus: 65, speech: 72, activity: 80, trendF: "↑ 5%", trendS: "↑ 4%", trendA: "↑ 7%" },
 ];
 
+const levelInfo: Record<string, { label: string; badge: string; text: string }> = {
+  "1": { label: "Level 1", badge: "bg-emerald-500", text: "text-emerald-700" },
+  "2": { label: "Level 2", badge: "bg-amber-500", text: "text-amber-700" },
+  "3": { label: "Level 3", badge: "bg-rose-500", text: "text-rose-700" },
+};
+
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const level = searchParams.get("level") || "1";
+  const childName = searchParams.get("name") || "";
   const [selectedChildId, setSelectedChildId] = useState(1);
   const [showSwitchModal, setShowSwitchModal] = useState(false);
   const selectedChild = mockChildren.find(c => c.id === selectedChildId) || mockChildren[0];
   const weeklyData = weeklyDataByChild[selectedChildId] || weeklyDataByChild[1];
+  const li = levelInfo[level] || levelInfo["1"];
 
   const StatCircle = ({ label, score, trend, bgColor, iconText, icon: Icon }: any) => (
     <div className="flex flex-col items-center flex-1 min-w-[70px]">
@@ -146,9 +156,20 @@ export default function DashboardPage() {
                      <span>•</span>
                      <span>{selectedChild.grade}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-100 w-fit px-2.5 py-1 rounded-full uppercase tracking-wider">
-                     <div className="w-1.5 h-1.5 rounded-full bg-teal-500"></div> Active Session
-                  </div>
+                   <div className="flex items-center gap-2">
+                     <div className={`flex items-center gap-1.5 text-[10px] font-bold w-fit px-2.5 py-1 rounded-full uppercase tracking-wider ${
+                       level === "1" ? "text-emerald-700 bg-emerald-50 border border-emerald-200" :
+                       level === "2" ? "text-amber-700 bg-amber-50 border border-amber-200" :
+                       "text-rose-700 bg-rose-50 border border-rose-200"
+                     }`}>
+                       <div className={`w-1.5 h-1.5 rounded-full ${
+                         level === "1" ? "bg-emerald-500" : level === "2" ? "bg-amber-500" : "bg-rose-500"
+                       }`}></div> Level {level}
+                     </div>
+                     <div className="flex items-center gap-1.5 text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-100 w-fit px-2.5 py-1 rounded-full uppercase tracking-wider">
+                       <div className="w-1.5 h-1.5 rounded-full bg-teal-500"></div> Active
+                     </div>
+                   </div>
                </div>
                  <div className="flex items-center gap-1.5 z-10">
                    <button onClick={() => navigate("/child-profiles")} className="flex items-center gap-1 text-xs font-bold text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-xl transition-colors border border-transparent hover:border-blue-100">
@@ -206,7 +227,7 @@ export default function DashboardPage() {
                    <span onClick={() => navigate("/progress-report")} className="text-[10px] font-bold text-blue-600 uppercase tracking-widest cursor-pointer hover:underline">View All</span>
                   </div>
                   <div className="flex flex-col gap-4">
-                      <div onClick={() => navigate("/games")} className="flex items-center gap-3 cursor-pointer">
+                      <div onClick={() => navigate(`/games?level=${level}`)} className="flex items-center gap-3 cursor-pointer">
                          <div className="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0 border border-blue-100">
                             <Gamepad2 className="w-4 h-4" />
                          </div>
