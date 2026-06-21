@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Users, User, ShieldCheck, ChevronRight, Activity, Brain, Sparkles, ArrowLeft } from "lucide-react";
+import { Users, ShieldCheck, ChevronRight, Sparkles, ArrowLeft } from "lucide-react";
 
 export default function RoleSelectPage() {
   const navigate = useNavigate();
@@ -86,32 +86,6 @@ export default function RoleSelectPage() {
           </p>
         </button>
 
-        {/* Adult Role Card */}
-        <button 
-          onClick={() => navigate("/signup?role=adult")}
-          className="w-full bg-white rounded-[2rem] p-5 border border-slate-100 shadow-lg shadow-slate-200/50 flex flex-col gap-4 text-left transition-all hover:shadow-xl hover:-translate-y-1 active:scale-[0.98] group relative overflow-hidden"
-        >
-          <div className="absolute -right-4 -top-4 w-24 h-24 bg-teal-50 rounded-full transition-transform group-hover:scale-150 duration-500 ease-out z-0"></div>
-          
-          <div className="flex items-center justify-between w-full relative z-10 border-b border-slate-100 pb-4">
-             <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-teal-500 rounded-2xl flex items-center justify-center text-white shadow-md shadow-teal-200">
-                    <User className="w-6 h-6" />
-                </div>
-                <div>
-                   <h3 className="text-lg font-bold text-slate-900 leading-tight">I am an Adult</h3>
-                   <span className="text-[10px] font-bold text-teal-600 tracking-wider uppercase">Self Management</span>
-                </div>
-             </div>
-             <div className="w-10 h-10 rounded-full bg-slate-50 text-slate-400 flex justify-center items-center group-hover:bg-teal-500 group-hover:text-white transition-colors shadow-inner">
-               <ChevronRight className="w-5 h-5" />
-             </div>
-          </div>
-          
-          <p className="text-sm text-slate-500 leading-relaxed font-medium relative z-10 px-1">
-             Track your own routines, habits and progress with focus and speech games independently.
-          </p>
-        </button>
       </div>
 
       <div className="mt-auto pt-10 flex flex-col items-center z-10 w-full mb-8">

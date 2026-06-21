@@ -12,9 +12,9 @@ export default function SignUpPage() {
   return (
     <div className="w-full h-full flex flex-col bg-slate-50 overflow-y-auto overflow-x-hidden hide-scrollbar">
       {/* Header section with illustrations bg */}
-      <div className="relative pt-12 pb-6 px-6 bg-white border-b border-slate-200 overflow-hidden shadow-sm">
+      <div className="relative pt-20 pb-27 px-6 bg-white border-b border-slate-200 overflow-hidden shadow-sm">
          <div className={`absolute top-0 right-0 w-64 h-64 ${isAdult ? 'bg-teal-50' : 'bg-blue-50'} rounded-full blur-3xl opacity-60 translate-x-10 -translate-y-10`}></div>
-         <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white rounded-2xl border border-slate-200 flex items-center justify-center shadow-sm mb-6 relative z-10 text-slate-700 hover:bg-slate-50 transition-colors">
+         <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white rounded-2xl border border-slate-200 flex items-center justify-center shadow-sm absolute top-6 left-6 z-10 text-slate-700 hover:bg-slate-50 transition-colors">
            <ArrowLeft className="w-5 h-5" />
          </button>
          
